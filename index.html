@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dictation pad</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#e9ecef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1214" media="(prefers-color-scheme: dark)">
 <meta name="claude:search" content="A simple voice dictation notepad. Tap the microphone, speak, and your words appear in a large text box that you can edit, then copy and paste elsewhere. Works like a voice-to-text scratchpad or dictaphone, with a big red record button.">
 <style>
 :root{
@@ -130,7 +135,7 @@ body{
     "not-allowed": "Microphone is blocked. Allow it in Chrome’s site settings, or open this page directly in Chrome rather than inside another app.",
     "service-not-allowed": "Speech recognition is blocked on this device or page. Try opening it directly in Chrome.",
     "audio-capture": "No microphone found, or another app is using it.",
-    "network": "Speech recognition needs an internet connection and can’t reach its service."
+    "network": "Couldn’t reach the speech service. Your phone may not support offline dictation, so reconnect and try again."
   };
 
   function build(){
@@ -206,6 +211,7 @@ body{
     ta.value = ""; save(); setStatus("Cleared.");
   });
 })();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 </script>
 </body>
 </html>
